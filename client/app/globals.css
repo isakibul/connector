@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-rubik: var(--font-rubik-google), "Rubik", sans-serif;
+  --font-righteous: var(--font-righteous-google), "Righteous", cursive;
+  --color-yellow: #facc15;
+  --color-amber: #78350f;
+  --color-gray: #4b5540;
+  --color-stone: #f5f5f4;
+  --color-cardFont: #2e2d2d;
+}
+
+body {
+  background-color: #ffffff;
+  color: #171717;
+  font-family: var(--font-rubik);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+.app,
+.layout,
+.mobile-nav {
+  background-color: #edece8;
+}

@@ -1,0 +1,133 @@
+"use client";
+
+import React from "react";
+import { motion } from "framer-motion";
+import { GrOrganization } from "react-icons/gr";
+import { FaLocationDot, FaPersonChalkboard } from "react-icons/fa6";
+import { FaLinkedin, FaWhatsappSquare } from "react-icons/fa";
+import { BiLogoGmail } from "react-icons/bi";
+import { HashLoader } from "react-spinners";
+import useFetchSeniors from "../../../src/hooks/useFetchSeniors";
+
+export default function ConnectPage(): React.JSX.Element {
+  const cardVariants = {
+    hidden: { opacity: 0, y: 100 },
+    visible: { opacity: 1, y: 0 },
+  };
+
+  const { data, loading, error } = useFetchSeniors();
+
+  if (loading) {
+    return (
+      <div className="h-[70vh] flex justify-center items-center">
+        <HashLoader size={50} color="#218391" loading={loading} />
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <p className="h-[70vh] font-righteous flex justify-center items-center px-4 text-center">
+        Error: {error}
+      </p>
+    );
+  }
+
+  if (!data || data.length === 0) {
+    return (
+      <p className="h-[70vh] font-righteous flex justify-center items-center">
+        No data found
+      </p>
+    );
+  }
+
+  return (
+    <div>
+      <motion.div
+        className="relative text-left py-10 bg-cover bg-center flex items-center justify-start"
+        style={{
+          backgroundImage: `url('/cover/connect-cover.png')`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          height: "300px",
+        }}
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1.2, ease: "easeOut" }}
+      >
+        <div className="absolute inset-0 bg-black opacity-70 backdrop-blur-sm" />
+        <motion.p
+          className="relative font-righteous text-xl md:text-3xl text-white font-semibold ml-10"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.5, duration: 1 }}
+        >
+          Let&apos;s Connect Your Expert Senior <br /> You Are Looking For
+        </motion.p>
+      </motion.div>
+
+      <div className="font-rubik my-20 grid grid-cols-1 md:grid-cols-2 px-4 md:px-20 lg:px-48 gap-10">
+        {data.map((senior, index) => (
+          <motion.div
+            key={senior.id}
+            className="font-rubik border-0 outline-none p-[20px] pb-[50px] bg-stone text-cardFont rounded-md flex flex-col justify-between h-full shadow-2xl border-t-4 border-t-amber"
+            initial="hidden"
+            animate="visible"
+            variants={cardVariants}
+            transition={{ delay: index * 0.1, duration: 0.7 }}
+          >
+            <div>
+              <img
+                className="w-full object-cover rounded"
+                src={senior.avatar}
+                alt={senior.fullName}
+              />
+
+              <p className="font-righteous mt-10 text-2xl">{senior.fullName}</p>
+
+              <p className="my-[20px] flex gap-2 items-center text-[16px] font-semibold">
+                <FaLocationDot />
+                {senior.address}
+              </p>
+
+              <p className="my-[20px] flex gap-2 items-center text-[16px] font-semibold">
+                <FaPersonChalkboard className="text-[20px]" />
+                {senior.position}
+              </p>
+              <p className="my-[20px] flex gap-2 items-center text-[16px] font-semibold">
+                <GrOrganization />
+                {senior.industry}
+              </p>
+            </div>
+            <div className="flex gap-10 justify-center text-4xl mt-5">
+              <a
+                href={`https://wa.me/${senior.mobileNumber}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`WhatsApp ${senior.fullName}`}
+              >
+                <FaWhatsappSquare />
+              </a>
+              <a
+                href={`mailto:${senior.email}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Email ${senior.fullName}`}
+              >
+                <BiLogoGmail />
+              </a>
+              <a
+                href={senior.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`LinkedIn ${senior.fullName}`}
+              >
+                <FaLinkedin />
+              </a>
+            </div>
+          </motion.div>
+        ))}
+      </div>
+    </div>
+  );
+}

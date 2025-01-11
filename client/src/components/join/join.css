@@ -1,0 +1,186 @@
+.join-form-page form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 700px;
+  background-color: #ffffff;
+  margin: 60px 0;
+  border: 1px solid #80cbd9;
+}
+
+.join-form-page .formContainer {
+  padding: 60px;
+}
+
+.join-form-page .formContainer div {
+  margin-bottom: 15px;
+}
+
+.join-form-page .formComponent {
+  margin-top: 35px;
+}
+
+.join-form-page .nameField {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+}
+
+.join-form-page label {
+  font-weight: 500;
+}
+
+.join-form-page .nameField > div {
+  flex: 1;
+}
+
+.join-form-page input[type="text"],
+.join-form-page input[type="email"],
+.join-form-page select {
+  width: 100%;
+  padding: 5px 0;
+  box-sizing: border-box;
+  font-size: 15px;
+  border-radius: 2px;
+  border: 0;
+  border-bottom: 1px solid #a5a8a6;
+  background: transparent;
+}
+
+.join-form-page input[type="email"],
+.join-form-page input[name="mobileNumber"],
+.join-form-page input[name="city"],
+.join-form-page input[name="referral"],
+.join-form-page select {
+  width: 48%;
+}
+
+.join-form-page input[type="text"]:focus,
+.join-form-page input[type="email"]:focus,
+.join-form-page select:focus {
+  outline: none;
+  border-color: #308391;
+  background: transparent;
+}
+
+.join-form-page .star {
+  margin-left: 3px;
+  color: red;
+  font-size: 17px;
+}
+
+.join-form-page .errorMsg {
+  color: red;
+  min-height: 20px;
+  font-size: 14px;
+  visibility: hidden;
+}
+
+.join-form-page .errorMsg.visible {
+  visibility: visible;
+}
+
+.join-form-page .otherInputErrorField {
+  position: relative;
+  color: red;
+  font-size: 14px;
+}
+
+.join-form-page .involvement-div {
+  margin-top: 10px;
+}
+
+.join-form-page .involvement-div input[type="radio"] {
+  transform: scale(1.3);
+  cursor: pointer;
+  margin-right: 8px;
+}
+
+.join-form-page .otherField {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.join-form-page .otherTextInput {
+  height: 28px;
+  padding: 0 4px;
+}
+
+.join-form-page .interest-div {
+  margin-top: 12px;
+}
+
+.join-form-page .interest-div div {
+  display: flex;
+  align-items: center;
+}
+
+.join-form-page .interest-div input[type="checkbox"] {
+  transform: scale(1.3);
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+.join-form-page .button-div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.join-form-page button[type="submit"] {
+  width: 25%;
+  padding: 10px 16px;
+  font-size: 16px;
+  background: #308391;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.join-form-page .formClearButton {
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  color: #1b5b66;
+  background: transparent;
+}
+
+.join-form-page .spinner-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 70vh;
+}
+
+@media (max-width: 768px) {
+  .join-form-page form {
+    width: 100%;
+    max-width: 600px;
+    margin: 40px 16px;
+    padding-bottom: 30px;
+  }
+
+  .join-form-page .formContainer {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .join-form-page .nameField {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .join-form-page input[type="email"],
+  .join-form-page input[name="city"],
+  .join-form-page input[name="referral"],
+  .join-form-page input[name="mobileNumber"],
+  .join-form-page select {
+    width: 100%;
+  }
+
+  .join-form-page button[type="submit"] {
+    width: 45%;
+  }
+}
