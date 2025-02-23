@@ -1,0 +1,30 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: connectpub-mysql
+    restart: unless-stopped
+    ports:
+      - "${MYSQL_PORT:-3307}:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-connectpub_root}
+      MYSQL_DATABASE: ${DB_NAME:-connectpub}
+    volumes:
+      - connectpub_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_PASSWORD:-connectpub_root}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  adminer:
+    image: adminer:latest
+    container_name: connectpub-adminer
+    restart: unless-stopped
+    ports:
+      - "${ADMINER_PORT:-8084}:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+volumes:
+  connectpub_mysql_data:
