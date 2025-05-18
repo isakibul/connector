@@ -1,49 +1,43 @@
-# CONNECTPUB ✨
+# ConnectPUB ✨
 ## Upskill By Harnessing the Power of Community!
 
-## Introduction 🌍
-At our Pundra University, we've noticed a gap between juniors and seniors or alumni in terms of expertise and guidance in different fields. There are many students who want to seek help in various domains, but they often don't know who to reach out to. On the other hand, there are many seniors and alumni who have valuable experience and knowledge in these fields, but they don't always have an easy way to connect with students who need their help. That's why we created ConnectPUB. Our platform serves as an online directory of experts within our university, providing an easy and user-friendly way for juniors to find seniors and alumni with the specific skills and expertise they need.
+ConnectPUB bridges Pundra University students with experienced seniors, alumni mentors, curated learning tracks, and campus job opportunities.
 
-By simply searching for a particular domain or skill, students can find a list of experts seniors of their campus and their contact information, making it easy to reach out and get the guidance and support they need. We believe that ConnectPUB has the potential to transform the way that students and alumni connect and collaborate within our university. By bridging the gap between juniors and seniors/alumni, we can create a more cohesive and supportive community that fosters learning and growth for all that will lead the juniors to something great in their career and all over life.
+## Stack
+- **Backend (Root):** Express 4, TypeScript (`tsx`), MySQL 8 (`mysql2/promise`), JWT Auth, Helmet, Rate Limiting
+- **Frontend (`client/`):** Next.js 16 (App Router + Turbopack), React 19, TypeScript, Tailwind CSS v4, Framer Motion
+- **Infrastructure:** Docker Compose (MySQL 8 on `:3307` + Adminer on `:8084`)
 
-## Features 🧩
-- Attractive cover screen
-- Vision
-- Explore Resources
-- Finding Opportunities
-- Connect Seniors
-- Community Joining
+## Quick Start
 
-## Tools 🛠️
-1. VS Code
-2. Github
-3. Postman
-4. Xampp
+### 1. Start MySQL & Backend API
+```bash
+cp .env.example .env
+docker compose up -d
+npm install
+npm run seed
+npm run dev
+```
 
-## Technologies 🖥️
-1. React.js, Node.js Library, Express.js Framework(JavaScript)
-2. Tailwind CSS
-3. MySQL Database
+### 2. Start Next.js Frontend
+```bash
+cd client
+cp .env.example .env.local
+npm install
+npm run dev
+```
 
-## Prerequisites 📋
-- Node.js (version 15.0.0 or higher)
-- MySQL
-- npm or yarn
+Visit `http://localhost:3000` (API at `http://localhost:4000`, Adminer at `http://localhost:8084`).
 
-## Getting Started 🔥
-To run CONNECTPUB locally, follow these steps:
-Clone the repository: `git clone https://github.com/isakibul/connect-pub`
-Navigate to the project directory: `cd connect-pub`
+## Seeded Accounts
+- **Admin:** `admin@connectpub.edu` / `Admin@12345`
+- **Student:** `student@connectpub.edu` / `Student@12345`
 
-For client side:
-1. Navigate to client: `cd client`
-2. Install dependencies: `npm install`
-3. Start the development server: `npm run dev`
-
-For server side:
-1. Navigate to server: `cd server`
-2. Install dependencies: `npm install`
-3. Start the development server: `start`
-
-Visit [localhost:5173](http://localhost:5173) in your browser to explore CONNECTPUB.
-
+## API Endpoints
+- `GET /health`
+- `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`
+- `GET/POST/PATCH/DELETE /api/seniors` (`?search=&industry=`)
+- `GET/POST/PATCH/DELETE /api/opportunities` (`?search=&jobType=`)
+- `GET/POST/PATCH/DELETE /api/resources` (`?search=&type=`)
+- `POST /api/applications`, `GET/PATCH/DELETE /api/applications` (Admin)
+- `GET /api/admin/stats` (Admin)
