@@ -1,26 +1,19 @@
 import type { Metadata } from "next";
-import { Righteous, Rubik } from "next/font/google";
+import { Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { MyProvider } from "../src/context/AppContext";
 
-const rubik = Rubik({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-rubik-google",
-  display: "swap",
-});
-
-const righteous = Righteous({
-  subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-righteous-google",
+  variable: "--font-space-grotesk",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "ConnectPUB — Upskill By Harnessing the Power of Community",
+  title: "ConnectPUB — Pundra University Mentorship & Alumni Network",
   description:
-    "Online directory bridging Pundra University juniors with experienced seniors and alumni across tech and industry domains.",
+    "Connect with Pundra University seniors, alumni mentors, curated learning tracks, and campus career opportunities.",
 };
 
 export default function RootLayout({
@@ -29,11 +22,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${rubik.variable} ${righteous.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">
+    <html lang="en" className={`${spaceGrotesk.variable} h-full antialiased scroll-smooth`}>
+      <body className="min-h-full flex flex-col bg-[#f8fafc] text-[#0f172a]">
         <MyProvider>{children}</MyProvider>
       </body>
     </html>
