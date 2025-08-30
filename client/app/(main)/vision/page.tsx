@@ -1,121 +1,102 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { useRouter } from "next/navigation";
+import { FiArrowRight } from "react-icons/fi";
 import FAQ from "../../../src/components/FAQ/FAQ";
 
 export default function VisionPage(): React.JSX.Element {
-  const router = useRouter();
-
-  const fadeInUp = {
-    hidden: { opacity: 0, y: 50 },
-    visible: { opacity: 1, y: 0 },
-  };
-
   return (
     <div>
-      <motion.div
-        className="relative text-right py-10 bg-cover bg-center flex flex-col items-end justify-center"
-        style={{
-          backgroundImage: `url('/pub_campus.jpg')`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          height: "300px",
-        }}
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1.2, ease: "easeOut" }}
+      <section
+        className="relative py-20 px-6 bg-cover bg-center"
+        style={{ backgroundImage: `url('/pub_campus.jpg')` }}
       >
-        <div className="absolute inset-0 bg-black opacity-70 backdrop-blur-sm" />
-
-        <motion.p
-          className="relative font-righteous text-xl md:text-5xl text-white font-semibold mr-10"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5, duration: 1 }}
-        >
-          Why CONNECTPUB?
-        </motion.p>
-
-        <motion.button
-          type="button"
-          className="relative font-righteous text-white bg-blue-500 hover:bg-blue-700 rounded-md mt-5 py-2 mr-10 border border-white px-4 md:text-xl cursor-pointer"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1, duration: 1 }}
-          onClick={() => router.push("/vision/from-page")}
-        >
-          Join the Community
-        </motion.button>
-      </motion.div>
-
-      <div className="my-20 font-righteous flex flex-col md:flex-row gap-[14px] px-6 md:px-[15px] lg:px-[200px]">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          variants={fadeInUp}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          viewport={{ once: true }}
-        >
-          <p className="text-justify bg-black/80 text-white p-4">
-            At our <span className="text-[#ff1c36]">Pundra University</span>,
-            we&apos;ve noticed a gap between juniors and seniors or alumni in
-            terms of expertise and guidance in different fields. There are many
-            students who want to seek help in various domains, but they often
-            don&apos;t know who to reach out to. On the other hand, there are
-            many seniors and alumni who have valuable experience and knowledge
-            in these fields, but they don&apos;t always have an easy way to
-            connect with students who need their help. That&apos;s why we
-            created ConnectPUB. Our platform serves as an online directory of
-            experts within our university, providing an easy and user-friendly
-            way for juniors to find seniors and alumni with the specific skills
-            and expertise they need.
+        <div className="absolute inset-0 bg-slate-950/75 backdrop-blur-[2px]" />
+        <div className="relative z-10 max-w-5xl mx-auto text-center text-white">
+          <span className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-blue-300 bg-white/10 border border-white/15 px-4 py-1.5 rounded-full mb-4">
+            Our Mission
+          </span>
+          <h1 className="text-3xl sm:text-5xl font-bold leading-tight mb-4">
+            Why ConnectPUB Exists
+          </h1>
+          <p className="text-sm sm:text-base text-slate-200 max-w-2xl mx-auto mb-8">
+            Bridging the gap between Pundra University juniors and experienced
+            seniors &amp; alumni across software, design, data, and leadership.
           </p>
-          <motion.img
+          <div className="flex flex-wrap justify-center gap-3">
+            <Link href="/vision/from-page" className="btn-primary py-3 px-7">
+              Join the Community <FiArrowRight />
+            </Link>
+            <Link href="/connect" className="btn-secondary py-3 px-7">
+              Meet Our Seniors
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="max-w-6xl mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-2 gap-8">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm flex flex-col justify-between gap-6"
+        >
+          <div>
+            <span className="text-xs font-bold uppercase tracking-widest text-blue-600">
+              01 · The Challenge
+            </span>
+            <h2 className="text-2xl font-bold text-slate-900 mt-2 mb-3">
+              Closing the Campus Mentorship Gap
+            </h2>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              At <strong className="text-slate-900">Pundra University</strong>,
+              many juniors want guidance in specific tech and business fields
+              but don&apos;t know who to reach out to. Meanwhile, experienced
+              seniors and alumni are eager to help but lack a central directory.
+            </p>
+          </div>
+          <img
             src="/community_1.png"
-            alt="ConnectPUB community illustration"
-            className="mt-4 w-full"
-            initial="hidden"
-            whileInView="visible"
-            variants={fadeInUp}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            viewport={{ once: true }}
+            alt="ConnectPUB community collaboration"
+            loading="lazy"
+            decoding="async"
+            className="w-full rounded-2xl object-cover"
           />
         </motion.div>
 
         <motion.div
-          initial="hidden"
-          whileInView="visible"
-          variants={fadeInUp}
-          transition={{ duration: 0.6, delay: 0.6 }}
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+          className="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm flex flex-col justify-between gap-6"
         >
-          <motion.img
+          <img
             src="/community_2.png"
-            alt="ConnectPUB mentorship illustration"
-            className="mb-4 w-full"
-            initial="hidden"
-            whileInView="visible"
-            variants={fadeInUp}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            viewport={{ once: true }}
+            alt="ConnectPUB peer mentorship"
+            loading="lazy"
+            decoding="async"
+            className="w-full rounded-2xl object-cover"
           />
-          <p className="text-justify bg-black/80 text-white p-4">
-            By simply searching for a particular domain or skill, students can
-            find a list of expert seniors of their campus and their contact
-            information, making it easy to reach out and get the guidance and
-            support they need. We believe that{" "}
-            <span className="text-[#ff1c36]">ConnectPUB</span> has the potential
-            to transform the way that students and alumni connect and
-            collaborate within our university. By bridging the gap between
-            juniors and seniors/alumni, we can create a more cohesive and
-            supportive community that fosters learning and growth for all that
-            will lead the juniors to something great in their career and all
-            over life.
-          </p>
+          <div>
+            <span className="text-xs font-bold uppercase tracking-widest text-blue-600">
+              02 · The Solution
+            </span>
+            <h2 className="text-2xl font-bold text-slate-900 mt-2 mb-3">
+              Searchable Alumni &amp; Career Hub
+            </h2>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              By searching by domain or skill, students can instantly connect
+              with <strong className="text-slate-900">ConnectPUB</strong>{" "}
+              mentors via LinkedIn, email, or WhatsApp—alongside curated
+              certifications and campus job opportunities.
+            </p>
+          </div>
         </motion.div>
-      </div>
+      </section>
 
       <FAQ />
     </div>
