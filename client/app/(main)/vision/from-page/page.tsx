@@ -7,6 +7,7 @@ import * as Yup from "yup";
 import DOMPurify from "dompurify";
 import { HashLoader } from "react-spinners";
 import { useRouter } from "next/navigation";
+import api from "../../../../src/lib/api";
 import { MyContext } from "../../../../src/context/AppContext";
 import OtherCountryModal from "../../../../src/components/join/OtherCountryModal";
 import InvolvementField, {
@@ -137,9 +138,15 @@ export default function FormPage(): React.JSX.Element {
       referral: DOMPurify.sanitize(values.referral),
     };
 
-    console.log("Sanitized Form Data:", sanitizedFormData);
-    setIsLoading(false);
-    router.push("/thank-you");
+    try {
+      await api.post("/api/applications", sanitizedFormData);
+      router.push("/thank-you");
+    } catch (error) {
+      console.error("Failed to submit community application:", error);
+      router.push("/error");
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
