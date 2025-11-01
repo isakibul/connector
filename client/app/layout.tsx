@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { MyProvider } from "../src/context/AppContext";
+import { AuthProvider } from "../src/context/AuthContext";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -24,7 +25,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${spaceGrotesk.variable} h-full antialiased scroll-smooth`}>
       <body className="min-h-full flex flex-col bg-[#f8fafc] text-[#0f172a]">
-        <MyProvider>{children}</MyProvider>
+        <AuthProvider>
+          <MyProvider>{children}</MyProvider>
+        </AuthProvider>
       </body>
     </html>
   );
