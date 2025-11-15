@@ -1,15 +1,30 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import navContent from "./NavContent";
+import { useAuth } from "../../context/AuthContext";
 import { IoMdMenu } from "react-icons/io";
 import { IoClose } from "react-icons/io5";
+import { FiChevronDown, FiLogOut, FiShield } from "react-icons/fi";
 
 const Navbar = (): React.JSX.Element => {
   const [navOpen, setNavOpen] = useState<boolean>(false);
+  const [profileOpen, setProfileOpen] = useState<boolean>(false);
+  const dropdownRef = useRef<HTMLDivElement | null>(null);
   const pathname = usePathname();
+  const router = useRouter();
+  const { user, logout } = useAuth();
+
+  const handleLogout = () => {
+    logout();
+    setProfileOpen(false);
+    setNavOpen(false);
+    if (pathname?.startsWith("/admin")) {
+      router.push("/vision");
+    }
+  };
 
   useEffect(() => {
     document.body.style.overflow = navOpen ? "hidden" : "visible";
@@ -19,11 +34,23 @@ const Navbar = (): React.JSX.Element => {
   }, [navOpen]);
 
   useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(e.target as Node)
+      ) {
+        setProfileOpen(false);
+      }
+    };
     const handleResize = () => {
       if (window.innerWidth >= 1024) setNavOpen(false);
     };
+    document.addEventListener("mousedown", handleClickOutside);
     window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      window.removeEventListener("resize", handleResize);
+    };
   }, []);
 
   return (
@@ -57,12 +84,67 @@ const Navbar = (): React.JSX.Element => {
           </nav>
 
           <div className="hidden lg:flex items-center gap-3">
-            <Link href="/vision/from-page" className="btn-secondary py-2 px-4 text-xs">
+            <Link
+              href="/vision/from-page"
+              className="btn-secondary py-2 px-4 text-xs"
+            >
               Join Community
             </Link>
-            <Link href="/login" className="btn-primary py-2 px-4 text-xs">
-              Sign In
-            </Link>
+
+            {user ? (
+              <div ref={dropdownRef} className="relative">
+                <button
+                  type="button"
+                  onClick={() => setProfileOpen((p) => !p)}
+                  className="inline-flex items-center gap-2 h-10 pl-1.5 pr-3 rounded-xl bg-white border border-slate-200 hover:border-blue-400 transition-colors"
+                >
+                  <span className="w-7 h-7 rounded-lg bg-slate-900 text-white text-xs font-bold inline-flex items-center justify-center">
+                    {user.name.slice(0, 2).toUpperCase()}
+                  </span>
+                  <span className="text-xs font-semibold text-slate-900 max-w-[96px] truncate">
+                    {user.name.split(" ")[0]}
+                  </span>
+                  <FiChevronDown
+                    className={`text-sm text-slate-500 transition-transform ${
+                      profileOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+
+                {profileOpen && (
+                  <div className="absolute right-0 mt-2 w-56 rounded-2xl bg-white border border-slate-200 shadow-xl p-2 z-50">
+                    <div className="px-3 py-2 border-b border-slate-100 mb-1">
+                      <p className="text-sm font-bold text-slate-900 truncate">
+                        {user.name}
+                      </p>
+                      <p className="text-xs text-slate-500 truncate">
+                        {user.email}
+                      </p>
+                    </div>
+                    {user.role === "ADMIN" && (
+                      <Link
+                        href="/admin"
+                        onClick={() => setProfileOpen(false)}
+                        className="flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold text-blue-700 hover:bg-blue-50 transition-colors"
+                      >
+                        <FiShield /> Admin Dashboard
+                      </Link>
+                    )}
+                    <button
+                      type="button"
+                      onClick={handleLogout}
+                      className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold text-red-600 hover:bg-red-50 transition-colors"
+                    >
+                      <FiLogOut /> Sign Out
+                    </button>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <Link href="/login" className="btn-primary py-2 px-4 text-xs">
+                Sign In
+              </Link>
+            )}
           </div>
 
           <button
@@ -117,6 +199,17 @@ const Navbar = (): React.JSX.Element => {
                     </li>
                   );
                 })}
+                {user?.role === "ADMIN" && (
+                  <li>
+                    <Link
+                      href="/admin"
+                      onClick={() => setNavOpen(false)}
+                      className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-blue-700 bg-blue-50/70"
+                    >
+                      <FiShield /> Admin Dashboard
+                    </Link>
+                  </li>
+                )}
               </ul>
             </div>
 
@@ -128,13 +221,23 @@ const Navbar = (): React.JSX.Element => {
               >
                 Join Community
               </Link>
-              <Link
-                href="/login"
-                onClick={() => setNavOpen(false)}
-                className="btn-primary w-full"
-              >
-                Sign In
-              </Link>
+              {user ? (
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="w-full py-2.5 rounded-xl border border-red-200 text-red-600 text-sm font-semibold hover:bg-red-50"
+                >
+                  Sign Out ({user.name.split(" ")[0]})
+                </button>
+              ) : (
+                <Link
+                  href="/login"
+                  onClick={() => setNavOpen(false)}
+                  className="btn-primary w-full"
+                >
+                  Sign In
+                </Link>
+              )}
             </div>
           </aside>
         </div>
