@@ -11,6 +11,7 @@ const db = mysql.createPool({
   connectionLimit: 10,
   queueLimit: 0,
   multipleStatements: false,
-});
+  allowPublicKeyRetrieval: env.nodeEnv !== "production",
+} as mysql.PoolOptions);
 
 export default db;
