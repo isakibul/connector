@@ -19,7 +19,7 @@ export default function VisionPage(): React.JSX.Element {
             Our Mission
           </span>
           <h1 className="text-3xl sm:text-5xl font-bold leading-tight mb-4">
-            Why ConnectPUB Exists
+            Why PUB Connector Exists
           </h1>
           <p className="text-sm sm:text-base text-slate-200 max-w-2xl mx-auto mb-8">
             Bridging the gap between Pundra University juniors and experienced
@@ -60,7 +60,7 @@ export default function VisionPage(): React.JSX.Element {
           </div>
           <img
             src="/community_1.png"
-            alt="ConnectPUB community collaboration"
+            alt="PUB Connector community collaboration"
             loading="lazy"
             decoding="async"
             className="w-full rounded-2xl object-cover"
@@ -76,7 +76,7 @@ export default function VisionPage(): React.JSX.Element {
         >
           <img
             src="/community_2.png"
-            alt="ConnectPUB peer mentorship"
+            alt="PUB Connector peer mentorship"
             loading="lazy"
             decoding="async"
             className="w-full rounded-2xl object-cover"
@@ -90,7 +90,7 @@ export default function VisionPage(): React.JSX.Element {
             </h2>
             <p className="text-sm text-slate-600 leading-relaxed">
               By searching by domain or skill, students can instantly connect
-              with <strong className="text-slate-900">ConnectPUB</strong>{" "}
+              with <strong className="text-slate-900">PUB Connector</strong>{" "}
               mentors via LinkedIn, email, or WhatsApp—alongside curated
               certifications and campus job opportunities.
             </p>

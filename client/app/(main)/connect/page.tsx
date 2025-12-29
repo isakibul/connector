@@ -103,7 +103,7 @@ export default function ConnectPage(): React.JSX.Element {
         ) : error ? (
           <div className="bg-white rounded-2xl p-10 text-center border border-slate-200">
             <p className="font-bold text-slate-900 mb-1">
-              Unable to reach the ConnectPUB API
+              Unable to reach the PUB Connector API
             </p>
             <p className="text-sm text-slate-500">{error}</p>
           </div>

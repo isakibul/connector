@@ -13,13 +13,13 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   title: {
-    default: "ConnectPUB — Pundra University Mentorship & Alumni Network",
-    template: "%s | ConnectPUB",
+    default: "PUB Connector — Pundra University Mentorship & Alumni Network",
+    template: "%s | PUB Connector",
   },
   description:
     "Connect with Pundra University seniors, alumni mentors, curated learning tracks, and campus career opportunities.",
   keywords: [
-    "ConnectPUB",
+    "PUB Connector",
     "Pundra University",
     "alumni network",
     "student mentorship",
@@ -27,15 +27,15 @@ export const metadata: Metadata = {
     "learning resources",
   ],
   openGraph: {
-    title: "ConnectPUB — Pundra University Mentorship & Alumni Network",
+    title: "PUB Connector — Pundra University Mentorship & Alumni Network",
     description:
       "Connect with Pundra University seniors, alumni mentors, curated learning tracks, and campus career opportunities.",
     type: "website",
-    siteName: "ConnectPUB",
+    siteName: "PUB Connector",
   },
   twitter: {
     card: "summary_large_image",
-    title: "ConnectPUB — Pundra University Mentorship & Alumni Network",
+    title: "PUB Connector — Pundra University Mentorship & Alumni Network",
     description:
       "Connect with Pundra University seniors, alumni mentors, curated learning tracks, and campus career opportunities.",
   },

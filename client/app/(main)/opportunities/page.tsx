@@ -96,7 +96,7 @@ export default function OpportunitiesPage(): React.JSX.Element {
             Opportunities You Don&apos;t Want to Miss
           </h1>
           <p className="text-sm sm:text-base text-slate-200 max-w-2xl mx-auto mt-3">
-            Internships and entry-level roles shared directly by ConnectPUB
+            Internships and entry-level roles shared directly by PUB Connector
             alumni and partner companies.
           </p>
         </div>

@@ -111,7 +111,7 @@ export default function AdminPage(): React.JSX.Element {
             Admin Access Required
           </h1>
           <p className="text-sm text-slate-500 mb-6">
-            Please sign in with an administrator account to manage ConnectPUB.
+            Please sign in with an administrator account to manage PUB Connector.
           </p>
           <Link href="/login" className="btn-primary px-7">
             Go to Sign In
@@ -129,7 +129,7 @@ export default function AdminPage(): React.JSX.Element {
             Admin Console
           </span>
           <h1 className="text-3xl font-bold text-slate-900">
-            ConnectPUB Management
+            PUB Connector Management
           </h1>
         </div>
         <button

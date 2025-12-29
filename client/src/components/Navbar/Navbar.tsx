@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import navContent from "./NavContent";
 import { useAuth } from "../../context/AuthContext";
+import BrandLogo from "../BrandLogo";
 import { IoMdMenu } from "react-icons/io";
 import { IoClose } from "react-icons/io5";
 import { FiChevronDown, FiLogOut, FiShield } from "react-icons/fi";
@@ -58,7 +59,7 @@ const Navbar = (): React.JSX.Element => {
       <header className="sticky top-0 z-40 bg-white/85 backdrop-blur-xl border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto flex justify-between items-center px-6 h-[72px]">
           <Link href="/" className="flex items-center gap-2.5">
-            <img className="h-9 w-auto" src="/logo.png" alt="ConnectPUB" />
+            <BrandLogo size="md" />
           </Link>
 
           <nav className="hidden lg:flex items-center gap-2">
@@ -169,7 +170,7 @@ const Navbar = (): React.JSX.Element => {
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-slate-100">
                 <Link href="/" onClick={() => setNavOpen(false)}>
-                  <img className="h-8 w-auto" src="/logo.png" alt="ConnectPUB" />
+                  <BrandLogo size="sm" />
                 </Link>
                 <button
                   type="button"

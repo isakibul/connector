@@ -130,7 +130,7 @@ export default function ExplorePage(): React.JSX.Element {
             Earn Credentials for High-Growth Careers
           </h1>
           <p className="text-sm sm:text-base text-slate-200 max-w-2xl mx-auto mt-3">
-            Hand-picked certifications recommended by ConnectPUB alumni and
+            Hand-picked certifications recommended by PUB Connector alumni and
             industry mentors.
           </p>
         </div>

@@ -10,17 +10,17 @@ interface FAQItem {
 
 const FAQ_ITEMS: FAQItem[] = [
   {
-    question: "What is ConnectPUB?",
+    question: "What is PUB Connector?",
     answer:
-      "ConnectPUB is an online mentorship directory for Pundra University that connects current students with experienced seniors and alumni across software engineering, design, data, and management.",
+      "PUB Connector is an online mentorship directory for Pundra University that connects current students with experienced seniors and alumni across software engineering, design, data, and management.",
   },
   {
-    question: "How can ConnectPUB benefit me?",
+    question: "How can PUB Connector benefit me?",
     answer:
       "You can search seniors by industry or skill, explore verified learning tracks, and browse fresh internships and junior roles curated for university students.",
   },
   {
-    question: "How do I contact seniors on ConnectPUB?",
+    question: "How do I contact seniors on PUB Connector?",
     answer:
       "Each senior profile lists verified contact channels—LinkedIn, Email, and WhatsApp—so you can reach out politely with your specific career or academic question.",
   },

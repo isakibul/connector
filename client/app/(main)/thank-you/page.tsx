@@ -8,7 +8,7 @@ export default function ThankYouPage(): React.JSX.Element {
         Thank you for completing your registration!
       </h1>
       <p className="text-gray max-w-lg mb-8">
-        Thank you for joining <strong>ConnectPUB</strong>. We will review your
+        Thank you for joining <strong>PUB Connector</strong>. We will review your
         details and get back to you soon.
       </p>
       <Link

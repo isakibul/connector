@@ -22,7 +22,7 @@ const OtherCountryModal = ({
     >
       <div className="bg-white rounded-xl max-w-md w-full p-8 text-center shadow-xl space-y-4">
         <p className="text-lg font-semibold text-[#333333]">
-          Thank you for your interest in joining ConnectPUB!
+          Thank you for your interest in joining PUB Connector!
         </p>
         <p className="text-sm text-gray">
           We will review your details and reach out soon.

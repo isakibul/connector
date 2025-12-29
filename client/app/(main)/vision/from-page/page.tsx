@@ -277,7 +277,7 @@ export default function FormPage(): React.JSX.Element {
 
                 <div className="formComponent" ref={refs.referral}>
                   <label>
-                    Why you are interested to join CONNECTPUB?
+                    Why you are interested to join PUB Connector?
                     <span className="star">*</span>
                   </label>
                   <br />

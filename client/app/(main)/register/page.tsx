@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import api, { extractApiError } from "../../../src/lib/api";
 import { AuthUser, useAuth } from "../../../src/context/AuthContext";
+import BrandLogo from "../../../src/components/BrandLogo";
 
 export default function RegisterPage(): React.JSX.Element {
   const router = useRouter();
@@ -46,7 +47,9 @@ export default function RegisterPage(): React.JSX.Element {
     <section className="max-w-md mx-auto px-6 py-16">
       <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm">
         <div className="text-center mb-7">
-          <img className="h-9 mx-auto mb-4" src="/logo.png" alt="ConnectPUB" />
+          <div className="mb-4 flex justify-center">
+            <BrandLogo size="md" />
+          </div>
           <h1 className="text-2xl font-bold text-slate-900">Create Account</h1>
           <p className="text-xs text-slate-500 mt-1">
             Join the Pundra University mentorship network.

@@ -10,10 +10,10 @@ export default function NotFoundPage(): React.JSX.Element {
           Page Not Found
         </h1>
         <p className="text-sm text-slate-500 mb-6">
-          The ConnectPUB page you are looking for does not exist.
+          The PUB Connector page you are looking for does not exist.
         </p>
         <Link href="/vision" className="btn-primary px-7">
-          Back to ConnectPUB
+          Back to PUB Connector
         </Link>
       </div>
     </main>

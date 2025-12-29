@@ -49,10 +49,10 @@ const startServer = async () => {
   try {
     await initializeDatabaseSchema();
     app.listen(env.port, () => {
-      console.log(`ConnectPUB API running on http://localhost:${env.port}`);
+      console.log(`PUB Connector API running on http://localhost:${env.port}`);
     });
   } catch (error) {
-    console.error("Failed to start ConnectPUB server:", error);
+    console.error("Failed to start PUB Connector server:", error);
     process.exit(1);
   }
 };

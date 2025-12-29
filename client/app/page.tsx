@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import BrandLogo from "../src/components/BrandLogo";
 import Confetti from "react-confetti";
 import { MdPlayArrow } from "react-icons/md";
 import { FiArrowRight, FiBriefcase, FiCompass, FiUsers } from "react-icons/fi";
@@ -42,11 +43,9 @@ export default function IntroPage(): React.JSX.Element {
           Pundra University Alumni &amp; Student Network
         </span>
 
-        <img
-          className="w-56 sm:w-72 mb-6"
-          src="/logo.png"
-          alt="ConnectPUB Logo"
-        />
+        <div className="mb-6">
+          <BrandLogo size="lg" />
+        </div>
 
         <h1 className="text-3xl sm:text-5xl font-bold text-slate-900 leading-tight mb-4">
           Upskill By Harnessing the Power of{" "}

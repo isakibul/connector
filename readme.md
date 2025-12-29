@@ -1,7 +1,7 @@
-# ConnectPUB ✨
+# PUB Connector ✨
 ## Upskill By Harnessing the Power of Community!
 
-ConnectPUB bridges Pundra University students with experienced seniors, alumni mentors, curated learning tracks, and campus job opportunities.
+PUB Connector bridges Pundra University students with experienced seniors, alumni mentors, curated learning tracks, and campus job opportunities.
 
 ## Stack
 - **Backend (Root):** Express 4, TypeScript (`tsx`), MySQL 8 (`mysql2/promise`), JWT Auth, Helmet, Rate Limiting

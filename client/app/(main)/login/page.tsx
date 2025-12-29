@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { FiShield, FiUser } from "react-icons/fi";
 import api, { extractApiError } from "../../../src/lib/api";
 import { AuthUser, useAuth } from "../../../src/context/AuthContext";
+import BrandLogo from "../../../src/components/BrandLogo";
 
 const DEMO_ACCOUNTS = [
   {
@@ -63,10 +64,12 @@ export default function LoginPage(): React.JSX.Element {
     <section className="max-w-md mx-auto px-6 py-16">
       <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm">
         <div className="text-center mb-7">
-          <img className="h-9 mx-auto mb-4" src="/logo.png" alt="ConnectPUB" />
+          <div className="mb-4 flex justify-center">
+            <BrandLogo size="md" />
+          </div>
           <h1 className="text-2xl font-bold text-slate-900">Sign In</h1>
           <p className="text-xs text-slate-500 mt-1">
-            Access your ConnectPUB student or admin account.
+            Access your PUB Connector student or admin account.
           </p>
         </div>
 
@@ -112,7 +115,7 @@ export default function LoginPage(): React.JSX.Element {
 
         <div className="mt-6 pt-5 border-t border-slate-100 space-y-4 text-center text-xs text-slate-500">
           <p>
-            New to ConnectPUB?{" "}
+            New to PUB Connector?{" "}
             <Link
               href="/register"
               className="font-semibold text-blue-600 hover:underline"
